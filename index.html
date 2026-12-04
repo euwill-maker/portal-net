@@ -714,6 +714,19 @@ img{max-width:100%;display:block}
   .eg-grid figure.eg-big{flex-basis:86%}
 }
 @media(prefers-reduced-motion:reduce){.eg-grid img{transition:none}}
+/* Slides com foto real (equipe/central): texto no azul à esquerda, foto à direita */
+.hero-slide.hs-photo{background:var(--blue-dark)}
+.hs-photo .hero-photo{position:absolute;top:0;right:0;bottom:0;width:min(66%,calc(620px * var(--ar)));background:var(--img) center/cover no-repeat}
+.hs-photo .hero-photo::after{content:'';position:absolute;top:0;bottom:0;left:-1px;width:260px;background:linear-gradient(to right,var(--blue-dark) 0%,rgba(0,33,99,.75) 35%,rgba(0,33,99,0) 100%)}
+.hs-photo .hero-overlay{background:linear-gradient(to top,rgba(0,20,50,.45) 0%,transparent 40%)}
+@media(max-width:768px){
+  .hs-photo .hero-photo{top:auto;left:0;width:100%;height:auto;aspect-ratio:var(--ar);background-image:var(--img-m)}
+  .hs-photo .hero-photo::after{top:-1px;bottom:auto;left:0;right:0;width:auto;height:70px;background:linear-gradient(to bottom,var(--blue-dark),rgba(0,33,99,0))}
+  .hs-photo .hero-overlay{background:none!important}
+}
+@media(min-width:481px) and (max-width:768px){
+  .hs-photo .hero-photo{left:50%;right:auto;transform:translateX(-50%);width:calc(290px * var(--ar));-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent)}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Portal Net","description":"Provedor de internet fibra óptica em Aparecida de Goiânia, Goiânia e Região. 100% fibra, Wifi 6 e streamings inclusos.","url":"https://euwill-maker.github.io/portal-net/","telephone":"+5562993601651","email":"comercial@portalnetfibra.com.br","priceRange":"R$99,90-R$179,90/mês","address":{"@type":"PostalAddress","streetAddress":"Rua H 135, Quadra 294, Lote 6, Casa 1, Vera Cruz I","addressLocality":"Aparecida de Goiânia","addressRegion":"GO","postalCode":"74936-230","addressCountry":"BR"},"areaServed":[{"@type":"City","name":"Aparecida de Goiânia, GO"},{"@type":"City","name":"Goiânia, GO"}],"sameAs":["https://www.instagram.com/portal_net/","https://www.facebook.com/internetfibraportalnet"]}</script>
 </head>
@@ -794,6 +807,23 @@ img{max-width:100%;display:block}
       </div>
     </div>
   </div>
+  <div class="hero-slide hs-photo" id="slideEquipe" style="--ar:1.457">
+    <div class="hero-photo" role="img" aria-label="Equipe da Portal Net reunida na central, de uniforme azul" style="--img:url('hero-equipe.jpg');--img-m:url('hero-equipe-mobile.jpg')"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h2 class="hero-title">ATENDIMENTO<br><span class="accent">HUMANIZADO</span></h2>
+        <p class="hero-sub">Gente de verdade cuidando da sua conexão, com rapidez e atenção. Esta é a equipe da Portal Net.</p>
+        <div class="hero-btns">
+          <a href="https://api.whatsapp.com/send?phone=5562993601651&text=Ol%C3%A1!%20Quero%20falar%20com%20a%20equipe%20da%20Portal%20Net." class="btn-primary" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Falar com a equipe
+          </a>
+          <a href="#quem-atende" class="btn-outline">Conhecer a equipe</a>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="hero-slide" id="slide2" style="background-position:center center;background-size:cover;">
     <div class="hero-overlay"></div>
     <div class="hero-inner">
@@ -810,9 +840,28 @@ img{max-width:100%;display:block}
       </div>
     </div>
   </div>
+  <div class="hero-slide hs-photo" id="slideCentral" style="--ar:1.666">
+    <div class="hero-photo" role="img" aria-label="Central de atendimento da Portal Net, com a equipe trabalhando" style="--img:url('hero-central.jpg');--img-m:url('hero-central-mobile.jpg')"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h2 class="hero-title">CENTRAL<br><span class="accent">DE ATENDIMENTO</span></h2>
+        <p class="hero-sub">Estrutura completa e equipe própria, pronta para atender você quando precisar.</p>
+        <div class="hero-btns">
+          <a href="https://api.whatsapp.com/send?phone=5562993601651&text=Ol%C3%A1!%20Quero%20contratar%20um%20plano%20Portal%20Net." class="btn-primary" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Contrate Agora
+          </a>
+          <a href="#quem-atende" class="btn-outline">Conhecer a equipe</a>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="hero-dots" id="heroDots">
     <div class="hero-dot active" onclick="goSlide(0)"></div>
     <div class="hero-dot" onclick="goSlide(1)"></div>
+    <div class="hero-dot" onclick="goSlide(2)"></div>
+    <div class="hero-dot" onclick="goSlide(3)"></div>
   </div>
 </div>
 
